@@ -1,3 +1,5 @@
+import * as THREE from 'three';
+
 export class NPCSystem {
     constructor(scene, world, identity) {
         this.scene = scene;
