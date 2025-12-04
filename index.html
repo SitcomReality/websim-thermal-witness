@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thermal Witness</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="ui-overlay">
+        <div id="awakening-screen" class="screen active">
+            <div class="awakening-content">
+                <h1>THERMAL WITNESS</h1>
+                <div id="identity-text"></div>
+                <div id="starting-memory"></div>
+                <button id="begin-btn">Awaken</button>
+            </div>
+        </div>
+
+        <div id="hud" class="hidden">
+            <div id="interaction-prompt"></div>
+            <div id="erosion-warning" class="hidden"></div>
+        </div>
+
+        <div id="journal-screen" class="screen">
+            <div class="journal-content">
+                <h2>Your Journal</h2>
+                <div id="journal-entries"></div>
+                <button class="close-btn">Close</button>
+            </div>
+        </div>
+
+        <div id="dialogue-screen" class="screen">
+            <div class="dialogue-content">
+                <div id="npc-name"></div>
+                <div id="dialogue-text"></div>
+                <div id="dialogue-options"></div>
+            </div>
+        </div>
+
+        <div id="gameover-screen" class="screen">
+            <div class="gameover-content">
+                <h2>COLLAPSE</h2>
+                <div id="gameover-text"></div>
+                <div id="statistics"></div>
+                <button id="restart-btn">Witness Again</button>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://esm.sh/three@0.160.0",
+            "three/addons/": "https://esm.sh/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="js/main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
