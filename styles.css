@@ -1,0 +1,187 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Mono', monospace;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+}
+
+#game-canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+#ui-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.awakening-content,
+.journal-content,
+.dialogue-content,
+.gameover-content {
+    max-width: 600px;
+    padding: 40px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 40px;
+    letter-spacing: 0.2em;
+    opacity: 0.9;
+}
+
+h2 {
+    font-size: 2em;
+    margin-bottom: 30px;
+    opacity: 0.8;
+}
+
+#identity-text,
+#starting-memory {
+    margin: 20px 0;
+    line-height: 1.8;
+    opacity: 0.7;
+}
+
+button {
+    font-family: 'Space Mono', monospace;
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 15px 40px;
+    font-size: 1em;
+    cursor: pointer;
+    margin: 20px 10px;
+    transition: all 0.3s;
+    pointer-events: all;
+}
+
+button:hover {
+    background: #fff;
+    color: #000;
+}
+
+#hud {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+#interaction-prompt {
+    font-size: 1.2em;
+    opacity: 0.7;
+    margin-bottom: 10px;
+}
+
+#erosion-warning {
+    font-size: 0.9em;
+    color: #ff4444;
+    margin-top: 10px;
+}
+
+#journal-entries {
+    max-height: 400px;
+    overflow-y: auto;
+    text-align: left;
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.journal-entry {
+    margin: 15px 0;
+    padding: 10px;
+    border-left: 2px solid rgba(255, 255, 255, 0.3);
+    opacity: 0.8;
+}
+
+.journal-entry.corrupted {
+    opacity: 0.4;
+    text-decoration: line-through;
+    color: #ff4444;
+}
+
+#dialogue-text {
+    margin: 30px 0;
+    line-height: 1.8;
+    min-height: 100px;
+}
+
+#dialogue-options button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+}
+
+#npc-name {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    opacity: 0.6;
+}
+
+#gameover-text {
+    font-size: 1.2em;
+    line-height: 2;
+    margin: 30px 0;
+}
+
+#statistics {
+    margin: 20px 0;
+    opacity: 0.5;
+    font-size: 0.9em;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Erosion effects */
+.eroding {
+    animation: glitch 0.3s infinite;
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
